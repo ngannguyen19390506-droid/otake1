@@ -1,0 +1,22 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+create_table "schedules", force: :cascade do |t|
+    t.bigint "service_id", null: false
+    t.bigint "service_type_id", null: false
+    t.integer "frequency"
+    t.integer "shift_type"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "care_plan_type"
+    t.bigint "care_plan_id"
+    t.bigint "patient_id"
+    t.date "date"
+    t.string "start_time"
+    t.string "end_time"
+    t.integer "sort_index"
+    t.index ["care_plan_type", "care_plan_id"], name: "index_schedules_on_care_plan"
+    t.index ["patient_id"], name: "index_schedules_on_patient_id"
+    t.index ["service_id"], name: "index_schedules_on_service_id"
+    t.index ["service_type_id"], name: "index_schedules_on_service_type_id"
+end

@@ -1,0 +1,11 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+create_table "service_type_shift_manages", force: :cascade do |t|
+    t.bigint "shift_id", null: false
+    t.bigint "service_type_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["service_type_id"], name: "index_service_type_shift_manages_on_service_type_id"
+    t.index ["shift_id"], name: "index_service_type_shift_manages_on_shift_id"
+end

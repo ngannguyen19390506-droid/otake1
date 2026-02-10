@@ -1,0 +1,19 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+create_table "recipients", force: :cascade do |t|
+    t.text "business_code"
+    t.text "recipient_code"
+    t.text "service_content"
+    t.text "contract_allocation_amount"
+    t.date "contract_date"
+    t.date "service_end_date"
+    t.date "applicable_start_date"
+    t.text "user_burden_percentage"
+    t.text "monthly_cost_limit"
+    t.integer "patient_id"
+
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["id"], name: "index_recipients_on_id"
+end

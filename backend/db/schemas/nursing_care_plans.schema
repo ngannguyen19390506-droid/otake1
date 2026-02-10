@@ -1,0 +1,27 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+create_table "nursing_care_plans", force: :cascade do |t|
+    t.bigint "patient_id", null: false
+    t.text "comprehensive_aid_policy"
+    t.text "individual_family_intention"
+    t.text "aid_purpose"
+    t.date "start_long_term"
+    t.date "end_long_term"
+    t.text "long_term_goal_one"
+    t.text "long_term_goal_two"
+    t.text "long_term_goal_three"
+    t.text "long_term_goal_four"
+    t.date "start_short_term"
+    t.date "end_short_term"
+    t.text "short_term_goal_one"
+    t.text "short_term_goal_two"
+    t.text "short_term_goal_three"
+    t.string "short_term_goal_four"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "remarks"
+    t.string "year_month"
+    t.text "note"
+    t.index ["patient_id"], name: "index_nursing_care_plans_on_patient_id"
+  end

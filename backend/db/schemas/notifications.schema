@@ -1,0 +1,31 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+create_table "notifications", force: :cascade do |t|
+    t.string "content", null: false
+    t.string "poster", null: false
+    t.integer "notify_type", null: false
+    t.boolean "is_important", default: false
+    t.boolean "is_deleted", default: false
+    t.datetime "deleted_at"
+    t.integer "patient_id"
+    t.integer "sender_id"
+    t.string "sender_type"
+    t.string "title"
+    t.integer "notification_category_id"
+    t.date "deployment_date"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "target_person"
+    t.string "discoverer"
+    t.datetime "occurred_at"
+    t.string "occurrence_status"
+    t.text "response_action"
+    t.string "confirmer"
+    t.index ["created_at"], name: "index_notifications_on_created_at"
+    t.index ["notification_category_id"], name: "index_notifications_on_notification_category_id"
+    t.index ["notification_category_id", "created_at"], name: "index_notifications_on_category_and_created_at"
+    t.index ["patient_id"], name: "index_notifications_on_patient_id"
+    t.index ["patient_id", "created_at"], name: "index_notifications_on_patient_and_created_at"
+    t.index ["sender_type", "sender_id"], name: "index_notifications_on_sender_type_and_sender_id"
+end

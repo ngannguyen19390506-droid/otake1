@@ -1,0 +1,64 @@
+.customInp {
+  border-radius: 0px;
+
+  .ant-input::placeholder {
+    color: #000000 !important;
+    font-size: 12px;
+    line-height: 20px;
+  }
+}
+
+.news-board {
+  .comment {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .underline-news {
+    border-bottom: 2px solid #c3c3c3;
+    padding-top: 15px;
+    margin-bottom: 25px;
+  }
+}
+
+.communication {
+  .new-contact {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .paging-head {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .contact {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .underline-news {
+    border-bottom: 2px solid #c3c3c3;
+    padding-top: 15px;
+    margin-bottom: 25px;
+  }
+}
+
+.guest-message {
+  float: left;
+}
+
+.bottom-input {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 40px;
+}

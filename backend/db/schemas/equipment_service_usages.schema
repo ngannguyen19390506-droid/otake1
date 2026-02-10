@@ -1,0 +1,8 @@
+create_table "equipment_service_usages", force: :cascade do |t|
+    t.bigint "equipment_service_payment_id", null: false
+    t.date "date", null: false
+    t.float "quantity", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["equipment_service_payment_id"], name: "index_equipment_service_usages_on_equipment_service_payment_id"
+end

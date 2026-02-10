@@ -1,0 +1,14 @@
+.customInp {
+    border-radius: 0px;
+    .ant-input::placeholder {
+        color: #000000 !important;
+        font-size: 12px;
+        line-height: 20px;
+    }
+}
+// .customLabel::after {
+//      content: '';
+//      width: 2px;
+//      border: 1px solid #E0E0E0;
+//      margin-left: 10px;
+// }

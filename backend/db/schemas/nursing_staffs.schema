@@ -1,0 +1,27 @@
+
+create_table "nursing_staffs", force: :cascade do |t|
+    t.string "cellphone_number"
+    t.string "telephone_number", null: false
+    t.string "password"
+    t.date "birth_date", null: false
+    t.integer "sex", limit: 2, null: false
+    t.string "last_name", null: false
+    t.string "first_name", null: false
+    t.string "last_name_kana", null: false
+    t.string "first_name_kana", null: false
+    t.string "zipcode", null: false
+    t.string "district", null: false
+    t.string "city", null: false
+    t.string "street", null: false
+    t.string "nurse_code", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "encrypted_password"
+    t.string "my_number"
+    t.string "building_name"
+    t.string "family_name"
+    t.string "name_kana"
+    t.date "join_date"
+    t.integer "status"
+    t.integer "employment_type", default: 3
+end

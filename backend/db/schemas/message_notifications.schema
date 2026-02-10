@@ -1,0 +1,16 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+create_table "message_notifications", force: :cascade do |t|
+    t.bigint "notification_id"
+    t.string "content", null: false
+    t.datetime "read_at"
+    t.bigint "sender_id", null: false
+    t.string "sender_type"
+    t.integer "receiver_id", null: false
+    t.string "receiver_type"
+    t.integer "notification_room_id", null: false
+    t.index ["sender_type", "sender_id"], name: "index_message_notifications_on_sender_type_and_sender_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+end

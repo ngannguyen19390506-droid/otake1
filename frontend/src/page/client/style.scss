@@ -1,0 +1,9 @@
+.customInp {
+    border-radius: 0px;
+    
+    .ant-input::placeholder {
+        color: #888888 !important;
+        font-size: 12px;
+        line-height: 20px;
+    }
+}

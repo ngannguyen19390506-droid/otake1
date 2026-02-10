@@ -1,0 +1,138 @@
+.wrapper-title {
+  width: 100%;
+  // padding: 12px 16px 12px 16px;
+  background: #fdf1e9;
+  position: relative;
+  margin-bottom: 25px;
+  margin-top: 10px;
+
+  .dot {
+    position: absolute;
+    right: 16px;
+    top: 12px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #6095fd;
+  }
+
+  .icon {
+    width: 21px;
+    height: 25px;
+    border-radius: 5px;
+    color: #ffffff;
+    background: #ea7e2c;
+    border: 1px solid #000000;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .text-st-1 {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: 0.10000000149011612px;
+    text-align: left;
+  }
+
+  .text-st-2 {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0.10000000149011612px;
+    text-align: left;
+  }
+
+  .text-st-3 {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0.10000000149011612px;
+    text-align: left;
+    color: #0000008c;
+  }
+
+  .text-st-4 {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0.10000000149011612px;
+    text-align: left;
+  }
+}
+
+@media (min-width: 769px) {
+  .container-info {
+    display: none !important;
+
+    .left-info {
+      width: 51px;
+      height: auto;
+      padding: 16px 8px 16px 8px;
+      background: #e2edfe;
+    }
+  }
+}
+
+.container-info {
+  .left-info {
+    width: 51px;
+    height: auto;
+    padding: 16px 8px 16px 8px;
+    background: #fafafa;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0.25px;
+    text-align: center;
+    height: calc(100vh - 490px);
+  }
+
+  .right-info {
+    width: 100%;
+
+    .item-info {
+      display: flex;
+      justify-content: space-between;
+      border-left: 2px solid #8a8a8a;
+      padding: 8px;
+      background: #fbfbfb;
+      width: 100%;
+
+      & + .item-info {
+        border-top: 1px solid rgba(138, 138, 138, 0.85);
+      }
+
+      .left-item {
+        .title {
+          font-size: 16px;
+          font-weight: 500;
+          line-height: 22px;
+          letter-spacing: 0em;
+          text-align: left;
+        }
+
+        .text {
+          font-size: 14px;
+          font-weight: 400;
+          line-height: 22px;
+          letter-spacing: 0em;
+          text-align: left;
+        }
+      }
+
+      .time {
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 22px;
+        letter-spacing: 0em;
+        text-align: left;
+        color: #0000008c;
+      }
+    }
+  }
+}

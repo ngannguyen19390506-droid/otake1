@@ -1,0 +1,113 @@
+stages:
+  - review
+  - build
+  - deploy
+
+.default_before_script: &default_before_script
+  - "command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )"
+  - eval $(ssh-agent -s)
+
+variables:
+  BUILD_SCRIPT: >
+    bash build.sh
+    --download-file=.env,
+    --time-period=20
+    --container-port=80
+
+  DEPLOY_SCRIPT: >
+    bash deploy.sh
+    --time-period=20
+    --container-port=80
+
+  DEV_SCRIPT: >
+    --host-port=3054
+    --deploy-ssh-host=13.114.62.34
+    --deploy-ssh-port=22
+
+  STG_SCRIPT: >
+    --deploy-ssh-host=18.180.156.52
+    --deploy-ssh-port=22
+    --export-folder-build=true
+    --aws-profile=otake
+    --aws-s3-bucket-name=otake-system-staging-hosting-bucket
+    --aws-cloudfront-distribution-id=EB047CCDZTPF3 
+    --host-port=3074
+    --docker--network=otake-prod
+
+  PROD_SCRIPT: >
+    --deploy-ssh-host=18.179.111.21
+    --deploy-ssh-port=22
+    --export-folder-build=true
+    --aws-profile=otake
+    --aws-s3-bucket-name=otake-system-production-hosting-bucket
+    --aws-cloudfront-distribution-id=ERYASB7WGB5RA 
+    --host-port=3074
+    --docker--network=otake-prod
+    
+review:
+    stage: review
+    before_script:
+        - 'command -v ssh-agent >/dev/null || ( apt-get update -y && apt-get install openssh-client -y )'
+        - eval $(ssh-agent -s)
+    script:
+        - bash /etc/gitlab-runner/select-sever-cicd.sh 'bash ai-review.sh --merge-request'
+    rules:
+      - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME == "develop" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "staging"'
+        when: always
+      - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop"'
+        when: always
+      - when: never
+
+build-develop:
+  stage: build
+  before_script: *default_before_script
+  script:
+    - NEW_BUILD_SCRIPT=$(echo "${BUILD_SCRIPT}${DEV_SCRIPT}" | tr '\n' ' ')
+    - bash /etc/gitlab-runner/select-sever-cicd.sh "$NEW_BUILD_SCRIPT"
+  only:
+    - develop
+
+deploy-develop:
+  stage: deploy
+  before_script: *default_before_script
+  script:
+    - NEW_DEPLOY_SCRIPT=$(echo "${DEPLOY_SCRIPT}${DEV_SCRIPT}" | tr '\n' ' ')
+    - bash /etc/gitlab-runner/select-sever-cicd.sh "$NEW_DEPLOY_SCRIPT"
+  only:
+    - develop
+
+build-staging:
+  stage: build
+  before_script: *default_before_script
+  script:
+    - NEW_BUILD_SCRIPT=$(echo "${BUILD_SCRIPT}${STG_SCRIPT}" | tr '\n' ' ')
+    - bash /etc/gitlab-runner/select-sever-cicd.sh "$NEW_BUILD_SCRIPT"
+  only:
+    - staging
+
+deploy-staging:
+  stage: deploy
+  before_script: *default_before_script
+  script:
+    - NEW_DEPLOY_SCRIPT=$(echo "${DEPLOY_SCRIPT}${STG_SCRIPT}" | tr '\n' ' ')
+    - bash /etc/gitlab-runner/select-sever-cicd.sh "$NEW_DEPLOY_SCRIPT"
+  only:
+    - staging
+
+build-production:
+  stage: build
+  before_script: *default_before_script
+  script:
+    - NEW_BUILD_SCRIPT=$(echo "${BUILD_SCRIPT}${PROD_SCRIPT}" | tr '\n' ' ')
+    - bash /etc/gitlab-runner/select-sever-cicd.sh "$NEW_BUILD_SCRIPT"
+  only:
+    - master
+
+deploy-production:
+  stage: deploy
+  before_script: *default_before_script
+  script:
+    - NEW_DEPLOY_SCRIPT=$(echo "${DEPLOY_SCRIPT}${PROD_SCRIPT}" | tr '\n' ' ')
+    - bash /etc/gitlab-runner/select-sever-cicd.sh "$NEW_DEPLOY_SCRIPT"
+  only:
+    - master

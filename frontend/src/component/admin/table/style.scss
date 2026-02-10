@@ -1,0 +1,177 @@
+// .ant-table-cell {
+//   // border-start-start-radius: 0px !important;
+//   // border-start-end-radius: 0px !important;
+//   text-align: center !important;
+// }
+// .ant-table-wrapper .ant-table-container {
+//   border-start-start-radius: 0 !important;
+//   border-start-end-radius: 0 !important;
+// }
+
+// .ant-table-wrapper
+//   .ant-table-container
+//   table
+//   > thead
+//   > tr:first-child
+//   > *:first-child {
+//   border-start-start-radius: 0 !important;
+// }
+
+// .ant-table-wrapper
+//   .ant-table-container
+//   table
+//   > thead
+//   > tr:first-child
+//   > *:last-child {
+//   border-start-end-radius: 0 !important;
+// }
+
+// .ant-table-wrapper .ant-table-thead > tr > th,
+// .ant-table-wrapper .ant-table-thead > tr > td {
+//   background: #f5f4f2 !important;
+// }
+
+// .ant-table-column-sort {
+//   background: unset !important;
+// }
+
+// .rowHasBg {
+//   background: #f5f4f2 !important;
+// }
+
+// .ant-pagination {
+//   display: flex;
+// }
+
+// .ant-pagination-options {
+//   // position: absolute;
+//   // left: -60px;
+//   order: -1;
+// }
+
+// .ant-pagination-options-quick-jumper input {
+//   position: absolute !important;
+//   right: 36px;
+//   border: 1px solid #000000 !important;
+// }
+
+// .ant-pagination-options-quick-jumper {
+//   margin-right: 50px;
+// }
+
+// .ant-pagination .ant-pagination-item {
+//   border: 1px solid #000000;
+//   border-radius: 4px;
+//   margin-inline-end: 4px;
+// }
+
+// .ant-pagination-prev {
+//   margin-inline-end: 4px !important;
+// }
+
+// .ant-select-arrow {
+//   color: #000000 !important;
+// }
+
+// .ant-tooltip {
+//   display: none;
+// }
+
+// .ant-table-column-sorter {
+//   color: #000000 !important;
+// }
+
+// .iconArrow {
+//   border: 1px solid #000000;
+//   border-radius: 4px;
+//   height: 32px;
+//   min-width: 32px;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   font-size: 16px;
+// }
+
+// // for table
+// .tableCustom1 {
+//   tr > td {
+//     border: none;
+//     border-left: 1px solid #000;
+//     padding: 5px 5px 0px 5px;
+//   }
+
+//   tr:last-child > td {
+//     padding-bottom: 5px;
+//   }
+
+//   tr > td:last-child {
+//     border-right: 1px solid #000;
+//   }
+// }
+
+// .tableCustom2 {
+//   tr > td {
+//     border: none;
+//     border-left: 1px solid #000;
+//     padding: 5px 5px 0px 5px;
+//   }
+
+//   tr:first-child {
+//     border-top: 1px solid #000;
+//   }
+
+//   tr:last-child {
+//     border-bottom: 1px solid #000;
+//   }
+
+//   tr:last-child > td {
+//     padding-bottom: 5px;
+//   }
+
+//   tr > td:last-child {
+//     border-right: 1px solid #000;
+//   }
+// }
+
+// .table1ByDay {
+//   tr:first-child {
+//     height: 36.5px !important;
+//   }
+//   tr:first-child td {
+//     height: 36.5px !important;
+//   }
+//   tr:nth-child(3) > td:first-child {
+//     border-left: none !important;
+//   }
+//   tr:nth-child(4) > td:first-child {
+//     border-left: none !important;
+//   }
+//   tr:nth-child(4) > td {
+//     border-bottom: none !important;
+//   }
+// }
+// .boxTitleCustom {
+//   text-align: center !important;
+//   background-color: #ffffff;
+//   width: 106px;
+//   p {
+//     top: 50% !important;
+//     left: 50% !important;
+//     height: unset !important;
+//     transform: translate(-50%, -50%);
+//   }
+// }
+// .boxTitleCustom:nth-child(1) {
+//   padding: 0;
+//   height: 45px;
+//   line-height: 45px;
+//   text-align: center;
+// }
+// .boxTitleCustom:nth-child(2) {
+//   height: 206px;
+//   border-top: none;
+//   border-bottom: none;
+// }
+// .boxTitleCustom:last-child {
+//   height: 206px;
+// }

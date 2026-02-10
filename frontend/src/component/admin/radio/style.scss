@@ -1,0 +1,9 @@
+//custom style radio button
+.ant-radio-wrapper .ant-radio-checked .ant-radio-inner {
+  border-color: #000000;
+  background-color: #ffffff;
+}
+.ant-radio-wrapper .ant-radio-inner::after {
+  background-color: #000000;
+  transform: scale(0.5) !important;
+}

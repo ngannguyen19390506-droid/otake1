@@ -1,0 +1,19 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+create_table "disability_care_plans", force: :cascade do |t|
+    t.bigint "patient_id", null: false
+    t.text "comprehensive_aid_policy"
+    t.text "individual_family_intention"
+    t.text "aid_purpose"
+    t.date "start_long_term"
+    t.date "end_long_term"
+    t.date "start_short_term"
+    t.date "end_short_term"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "remarks"
+    t.text "note"
+    t.string "year_month"
+    t.index ["patient_id"], name: "index_disability_care_plans_on_patient_id"
+end

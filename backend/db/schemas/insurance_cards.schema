@@ -1,0 +1,35 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+create_table "insurance_cards", force: :cascade do |t|
+    t.bigint "patient_id", null: false
+    t.string "insurance_name"
+    t.string "insurance_number"
+    t.date "start_insurance"
+    t.date "end_insurance"
+    t.string "insurance_company_number"
+    t.integer "certification_department"
+    t.date "release_date"
+    t.date "certification_date"
+    t.date "start_validate"
+    t.date "end_validate"
+    t.string "care_level"
+    t.string "home_care_office_input_first"
+    t.date "care_application_start_date"
+    t.string "responsible_policy_management"
+    t.string "comprehensive_support_center"
+    t.date "announcement_date"
+    t.float "benefit_limit"
+    t.date "start_date_apply_benefits"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "home_care_office_type"
+    t.string "home_care_office_input_second"
+    t.string "zipcode"
+    t.string "city"
+    t.string "district"
+    t.string "street"
+    t.string "home_care_support_office_name"
+    t.index ["patient_id"], name: "index_insurance_cards_on_patient_id"
+end
+add_foreign_key "insurance_cards", "patients"
