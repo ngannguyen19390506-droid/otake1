@@ -1,0 +1,8 @@
+# 国保連 CSV: sample files from the client contain real personal data
+# (names, 被保険者番号, 受給者証番号). Never commit them. Copy manually between machines.
+/*.csv
+docs/kokuho-csv/samples/
+docs/kokuho-csv/**/*.csv
+
+# Local working data pulled from production (must never be committed)
+docs/kokuho-csv/.prod-data/
